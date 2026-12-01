@@ -55,10 +55,21 @@ docker compose up --build
 
 ### Tracing to Langfuse
 
+Put your Langfuse project keys in `.env` (the standard Langfuse variable names work):
+
 ```bash
-RAGOPS_OTEL_EXPORTER_OTLP_ENDPOINT=https://cloud.langfuse.com/api/public/otel/v1/traces
-RAGOPS_OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <base64(public_key:secret_key)>"
+LANGFUSE_PUBLIC_KEY=pk-lf-...
+LANGFUSE_SECRET_KEY=sk-lf-...
+LANGFUSE_HOST=https://cloud.langfuse.com   # or https://us.cloud.langfuse.com / self-hosted
 ```
+
+The service derives the OTLP endpoint and auth header itself, so no Langfuse SDK is needed and the same code can export to Arize Phoenix or Jaeger by setting `RAGOPS_OTEL_EXPORTER_OTLP_ENDPOINT` instead. Send a few demo traces:
+
+```bash
+uv run python scripts/send_demo_traces.py
+```
+
+Each request becomes one trace: `POST /ask` → `rag.ask` (question in, answer out, source documents) → `rag.retrieve` (top-k, hit count) → `rag.generate` → one `llm.attempt` span per provider attempt (provider, model, token usage, retry and error details). Failovers show up as several `llm.attempt` spans in one trace.
 
 Set `RAGOPS_OTEL_CONSOLE=true` to print spans locally instead.
 

@@ -22,7 +22,7 @@ from ragops.schemas import (
     IngestRequest,
     IngestResponse,
 )
-from ragops.telemetry import setup_tracing
+from ragops.telemetry import flush_tracing, setup_tracing
 from ragops.vectorstore import VectorStore
 
 
@@ -59,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.ready = True
         yield
         app.state.ready = False
+        flush_tracing()
 
     app = FastAPI(title="ragops", version="0.1.0", lifespan=lifespan)
     FastAPIInstrumentor.instrument_app(app, excluded_urls="healthz,readyz")
