@@ -31,6 +31,10 @@ class RagPipeline:
             span.set_attribute("rag.question_chars", len(question))
             # OpenInference-style input/output, shown as Input/Output by Langfuse and Phoenix.
             span.set_attribute("input.value", question)
+            # Langfuse trace-level fields: readable trace name and input on the trace list view.
+            span.set_attribute("langfuse.trace.name", "rag-ask")
+            span.set_attribute("langfuse.trace.input", question)
+            span.set_attribute("langfuse.trace.tags", ["rag", "logistics"])
             with tracer.start_as_current_span("rag.retrieve") as rspan:
                 hits = self.store.search(question, k)
                 rspan.set_attribute("rag.top_k", k)
@@ -43,6 +47,7 @@ class RagPipeline:
             span.set_attribute("rag.latency_ms", latency_ms)
             span.set_attribute("gen_ai.system", completion.provider)
             span.set_attribute("output.value", completion.text)
+            span.set_attribute("langfuse.trace.output", completion.text)
             span.set_attribute("rag.sources", [h.doc_id for h in hits])
         return AskResponse(
             answer=completion.text,

@@ -33,7 +33,7 @@ def main() -> int:
 
     lines = Path(args.dataset).read_text(encoding="utf-8").splitlines()
     rows = [json.loads(line) for line in lines if line.strip()]
-    app = create_app(Settings(llm_providers=["fake"]))
+    app = create_app(Settings(_env_file=None, llm_providers=["fake"]))
     hits, keyword_ok = 0, 0
     latencies: list[float] = []
     details = []

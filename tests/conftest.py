@@ -7,6 +7,8 @@ from ragops.main import create_app
 
 @pytest.fixture()
 def client():
-    app = create_app(Settings(llm_providers=["fake"], qdrant_location=":memory:"))
+    # _env_file=None: tests never read a developer's .env, so they never call real LLMs
+    # or export traces to Langfuse.
+    app = create_app(Settings(_env_file=None, llm_providers=["fake"], qdrant_location=":memory:"))
     with TestClient(app) as c:
         yield c

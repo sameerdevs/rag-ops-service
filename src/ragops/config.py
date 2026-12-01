@@ -51,7 +51,7 @@ class Settings(BaseSettings):
     )
     langfuse_host: str = Field(
         default="https://cloud.langfuse.com",
-        validation_alias=AliasChoices("LANGFUSE_HOST", "RAGOPS_LANGFUSE_HOST"),
+        validation_alias=AliasChoices("LANGFUSE_BASE_URL", "LANGFUSE_HOST", "RAGOPS_LANGFUSE_HOST"),
     )
 
 
