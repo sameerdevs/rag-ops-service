@@ -1,0 +1,10 @@
+{"question": "Who pays import duties under DDP?", "expected_doc": "incoterms-basics", "expected_keywords": ["seller"]}
+{"question": "When does risk pass to the buyer under FOB?", "expected_doc": "incoterms-basics", "expected_keywords": ["loaded", "vessel"]}
+{"question": "What information does a commercial invoice contain?", "expected_doc": "customs-documents", "expected_keywords": ["value"]}
+{"question": "What is an HS code used for?", "expected_doc": "customs-documents", "expected_keywords": ["classifies"]}
+{"question": "What does the status out for delivery mean?", "expected_doc": "shipment-tracking", "expected_keywords": ["vehicle"]}
+{"question": "Why is my shipment stuck in customs clearance?", "expected_doc": "shipment-tracking", "expected_keywords": ["documents"]}
+{"question": "Which regulations apply to dangerous goods in air transport?", "expected_doc": "dangerous-goods", "expected_keywords": ["iata"]}
+{"question": "Are lithium batteries dangerous goods?", "expected_doc": "dangerous-goods", "expected_keywords": ["lithium"]}
+{"question": "What is the on-time delivery rate?", "expected_doc": "warehouse-kpis", "expected_keywords": ["promised"]}
+{"question": "What does dock-to-stock time measure?", "expected_doc": "warehouse-kpis", "expected_keywords": ["inventory"]}
