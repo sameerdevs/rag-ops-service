@@ -71,6 +71,10 @@ uv run python scripts/send_demo_traces.py
 
 Each request becomes one trace: `POST /ask` → `rag.ask` (question in, answer out, source documents) → `rag.retrieve` (top-k, hit count) → `rag.generate` → one `llm.attempt` span per provider attempt (provider, model, token usage, retry and error details). Failovers show up as several `llm.attempt` spans in one trace.
 
+![A rag-ask trace in Langfuse: span tree on the left, question and grounded answer on the right](docs/langfuse-trace.png)
+
+*A real trace in Langfuse Cloud, produced by `scripts/send_demo_traces.py` with the offline provider (hence near-zero latency and no token counts).*
+
 Set `RAGOPS_OTEL_CONSOLE=true` to print spans locally instead.
 
 ## Tests and evaluation
